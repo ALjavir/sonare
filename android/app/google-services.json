@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "964179923561",
+    "firebase_url": "https://iem-shop-default-rtdb.firebaseio.com",
+    "project_id": "iem-shop",
+    "storage_bucket": "iem-shop.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:964179923561:android:b5a8ade077ecdc0e21c8f8",
+        "android_client_info": {
+          "package_name": "com.example.sonare"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCeYbjeJ3OUN5FzPK10KvcfyhA6VFf55iI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
