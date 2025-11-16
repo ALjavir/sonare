@@ -1,9 +1,6 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_navigation/src/extension_navigation.dart';
-import 'package:sonare/features/local_features/auth/page/sign_in_page/sign_in_page_main.dart';
 import 'package:sonare/navigation/routes/routes_controller.dart';
 import 'package:sonare/theme/style/font.dart';
 import 'package:sonare/theme/style/icon.dart';

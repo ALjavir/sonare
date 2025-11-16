@@ -39,13 +39,6 @@ class _TextFieldState extends State<CustomTextfield> {
     });
   }
 
-  // void dispose() {
-  //   widget.errorText == Null;
-  //   widget.textController.dispose();
-  //   nameFocusNode.dispose();
-  //   super.dispose();
-  // }
-
   @override
   Widget build(BuildContext context) {
     return TextField(
@@ -55,7 +48,7 @@ class _TextFieldState extends State<CustomTextfield> {
       cursorColor: Colors.white,
       focusNode: nameFocusNode,
       //style: const TextStyle(color: Colors.white),
-      style: Fontstyle.txtfieldFront(18, Colors.white),
+      style: Fontstyle.txtfieldFront(24, Colors.white),
       maxLines: widget.maxline,
 
       decoration: InputDecoration(
@@ -66,10 +59,10 @@ class _TextFieldState extends State<CustomTextfield> {
           scale: 12,
         ),
         errorText: widget.errorText,
-        errorStyle: TextStyle(color: Colors.red, fontSize: 14),
+        errorStyle: TextStyle(color: Colors.red, fontSize: 18),
         iconColor: Colors.white30,
         hintText: widget.hintText,
-        hintStyle: const TextStyle(color: Colors.white70, fontSize: 15),
+        hintStyle: const TextStyle(color: Colors.white70, fontSize: 24),
         enabledBorder: UnderlineInputBorder(
           borderSide: BorderSide(color: Colors.white30),
         ),
