@@ -12,8 +12,8 @@ class BottomPartText extends StatelessWidget {
       text: TextSpan(
         children: [
           TextSpan(
-            text: "\n\nYour Ultimate Destination for Highend Audio",
-            style: Fontstyle.txtfieldFront(16, Colors.white),
+            text: "\n\nYour Ultimate Destination for Highend Audio\n",
+            style: Fontstyle.txtfieldFront(18, Colors.white),
           ),
           TextSpan(
             text:

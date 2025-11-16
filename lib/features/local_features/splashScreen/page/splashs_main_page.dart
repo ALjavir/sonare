@@ -8,6 +8,8 @@ import 'package:sonare/features/local_features/splashScreen/widget/bottom_part_t
 import 'package:sonare/features/local_features/splashScreen/widget/sign_in_button.dart';
 import 'package:sonare/features/local_features/splashScreen/widget/sign_up_button.dart';
 import 'package:sonare/features/local_features/splashScreen/widget/sonare_text_style.dart';
+import 'package:sonare/navigation/routes/routes_controller.dart';
+import 'package:sonare/theme/style/font.dart';
 
 class SplashsMainPage extends StatefulWidget {
   const SplashsMainPage({super.key});
@@ -19,6 +21,8 @@ class SplashsMainPage extends StatefulWidget {
 class _SplashsMainPage extends State<SplashsMainPage> {
   //Productdatafachinggetx pdfgx = Productdatafachinggetx();
   //final pdfgx = Get.put(Productdatafachinggetx());
+
+  final routesController = Get.put(RoutesController());
   final splashController = Get.put(SplashController());
   @override
   void initState() {
@@ -61,12 +65,17 @@ class _SplashsMainPage extends State<SplashsMainPage> {
                   return const Loading();
                 } else if (user == null) {
                   return Column(
-                    spacing: 10,
-                    children: [SignUpButton(), SignInButton()],
+                    spacing: 2,
+                    children: [
+                      SignUpButton(routesController: routesController),
+                      Text("or", style: Fontstyle.ssFront(22, 1.0)),
+                      SignInButton(routesController: routesController),
+                    ],
                   );
                 } else {
                   Timer(const Duration(seconds: 3), () async {
                     // await pdfgx.callfetchAllIemData();
+                    routesController.home();
 
                     // if (mounted) {
                     //   Navigator.pushReplacement(
