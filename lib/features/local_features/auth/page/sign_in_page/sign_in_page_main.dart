@@ -4,11 +4,11 @@ import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:sonare/features/golobal_features/widget/error/error_snackbar.dart';
 import 'package:sonare/features/local_features/auth/controller/signin_controller/signin_controller.dart';
 import 'package:sonare/features/local_features/auth/model/signin_model/signin_model.dart';
-import 'package:sonare/features/local_features/auth/widget/Custom_backbutton/custom_backbutton.dart';
+import 'package:sonare/features/local_features/auth/widget/custom_backbutton.dart';
 
-import 'package:sonare/features/local_features/auth/widget/custom_elavatedbutton/custom_elavatedbutton.dart';
-import 'package:sonare/features/local_features/auth/widget/custom_textfield/custom_textfield.dart';
-import 'package:sonare/features/local_features/auth/widget/top_header/signin_to_header.dart';
+import 'package:sonare/features/local_features/auth/widget/custom_elavatedbutton.dart';
+import 'package:sonare/features/local_features/auth/widget/custom_textfield.dart';
+import 'package:sonare/features/local_features/auth/widget/header_text.dart';
 import 'package:sonare/navigation/routes/routes_controller.dart';
 import 'package:sonare/theme/style/icon.dart';
 
@@ -48,44 +48,56 @@ class _SignInPageMainState extends State<SignInPageMain> {
           child: Padding(
             padding: const EdgeInsets.fromLTRB(8, 0, 8, 0),
             child: Column(
+              spacing: 20,
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 CustomBackbutton(),
-                Center(child: SigninToHeader()),
-                CustomTextfield(
-                  textController: textContEmail,
-                  hintText: 'Enter your  Email',
-                  errorText: emailErrorText,
-                  validateFields: () {
-                    setState(() {
-                      if (textContEmail.text.isEmpty) {
-                        colorEmail = Colors.red;
-                      }
-                    });
-                  },
-                  maxline: 1,
-                  color: colorEmail,
-                  icon: IconStyle.emailIcon(),
-                ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(0, 15, 0, 80),
-                  child: CustomTextfield(
-                    textController: textContPass,
-                    hintText: 'Enter a Password',
-                    errorText: passErrorText,
-                    validateFields: () {
-                      setState(() {
-                        if (textContPass.text.isEmpty) {
-                          colorpass = Colors.red;
-                        }
-                      });
-                    },
-                    maxline: 1,
-                    color: colorpass,
-                    icon: IconStyle.passwordIcon(),
+                Center(
+                  child: HeaderText(
+                    title: 'Good to see you again',
+                    subtitle: 'Welcome back to the fun side',
                   ),
                 ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(0, 50, 0, 50),
+                  child: Column(
+                    spacing: 20,
+                    children: [
+                      CustomTextfield(
+                        textController: textContEmail,
+                        hintText: 'Enter your  Email',
+                        errorText: emailErrorText,
+                        validateFields: () {
+                          setState(() {
+                            if (textContEmail.text.isEmpty) {
+                              colorEmail = Colors.red;
+                            }
+                          });
+                        },
+                        maxline: 1,
+                        color: colorEmail,
+                        icon: IconStyle.emailIcon(),
+                      ),
+                      CustomTextfield(
+                        textController: textContPass,
+                        hintText: 'Enter a Password',
+                        errorText: passErrorText,
+                        validateFields: () {
+                          setState(() {
+                            if (textContPass.text.isEmpty) {
+                              colorpass = Colors.red;
+                            }
+                          });
+                        },
+                        maxline: 1,
+                        color: colorpass,
+                        icon: IconStyle.passwordIcon(),
+                      ),
+                    ],
+                  ),
+                ),
+
                 Center(
                   child: CustomElevatedButton(
                     onPressed: () async {

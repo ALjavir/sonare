@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sonare/features/golobal_features/widget/loading/loading.dart';
+import 'package:sonare/features/local_features/home/controller/home_controller.dart';
 import 'package:sonare/features/local_features/splashScreen/controller/splashs_controller.dart';
 import 'package:sonare/features/local_features/splashScreen/widget/bottom_part_text.dart';
 import 'package:sonare/features/local_features/splashScreen/widget/sign_in_button.dart';
@@ -20,7 +21,7 @@ class SplashsMainPage extends StatefulWidget {
 
 class _SplashsMainPage extends State<SplashsMainPage> {
   //Productdatafachinggetx pdfgx = Productdatafachinggetx();
-  //final pdfgx = Get.put(Productdatafachinggetx());
+  final homeController = Get.put(HomeController());
 
   final routesController = Get.put(RoutesController());
   final splashController = Get.put(SplashController());
@@ -74,7 +75,7 @@ class _SplashsMainPage extends State<SplashsMainPage> {
                   );
                 } else {
                   Timer(const Duration(seconds: 3), () async {
-                    // await pdfgx.callfetchAllIemData();
+                    await homeController.featchHomePageData();
                     routesController.home();
 
                     // if (mounted) {

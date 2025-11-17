@@ -2,9 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:sonare/theme/style/font.dart';
 import 'package:sonare/theme/style/icon.dart';
 
-class SigninToHeader extends StatelessWidget {
-  const SigninToHeader({super.key});
+class HeaderText extends StatefulWidget {
+  final String title;
+  final String subtitle;
+  const HeaderText({super.key, required this.title, required this.subtitle});
 
+  @override
+  State<HeaderText> createState() => _HeaderTextState();
+}
+
+class _HeaderTextState extends State<HeaderText> {
   @override
   Widget build(BuildContext context) {
     return RichText(
@@ -12,11 +19,11 @@ class SigninToHeader extends StatelessWidget {
       text: TextSpan(
         children: [
           TextSpan(
-            text: '\nGood to see you again\n',
+            text: '\n${widget.title}\n',
             style: Fontstyle.ssFront(26, 8.0),
           ),
           TextSpan(
-            text: "Welcome back to the fun side\n",
+            text: '${widget.subtitle}\n',
             style: Fontstyle.txtfieldFront(24, Colors.white),
           ),
           WidgetSpan(
@@ -26,7 +33,6 @@ class SigninToHeader extends StatelessWidget {
               color: Colors.white,
             ),
           ),
-          TextSpan(text: '\n\n\n\n\n'),
         ],
       ),
     );
