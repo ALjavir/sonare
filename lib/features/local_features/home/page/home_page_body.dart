@@ -31,19 +31,19 @@ class _HomePageBodyState extends State<HomePageBody> {
         'F',
         'lagship Sound That Steals the Spotlight — Built to Shine in',
         'In-Ear Monitors',
-        'iemPath',
+        'IEM',
       ],
       [
         'S',
         'tep Into the Spotlight — With True Audiophile',
         'Headphones',
-        'HeadphonePath',
+        'Headphone',
       ],
       [
         'C',
         'arry the Spotlight — Studio-Quality Power in a',
         'DAC & Amp',
-        'potableDacPath',
+        'potableDac',
       ],
     ];
     return Scaffold(

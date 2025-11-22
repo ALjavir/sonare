@@ -13,14 +13,14 @@ import 'package:sonare/navigation/routes/routes_controller.dart';
 import 'package:sonare/theme/style/icon.dart';
 
 class SignInPageMain extends StatefulWidget {
-  final RoutesController routesController;
-  const SignInPageMain({super.key, required this.routesController});
+  const SignInPageMain({super.key});
 
   @override
   State<SignInPageMain> createState() => _SignInPageMainState();
 }
 
 class _SignInPageMainState extends State<SignInPageMain> {
+  final routesController = Get.put(RoutesController());
   String? emailErrorText;
   Color colorEmail = Colors.white;
 
@@ -121,7 +121,7 @@ class _SignInPageMainState extends State<SignInPageMain> {
                             email: textContEmail.text.trim(),
                           ),
                           context,
-                          widget.routesController,
+                          routesController,
                         );
                         // await signinController.signIn(
 

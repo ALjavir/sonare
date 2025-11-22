@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_instance/src/extension_instance.dart';
+import 'package:sonare/navigation/routes/routes_controller.dart';
 import 'package:sonare/theme/style/font.dart';
 import 'package:sonare/theme/style/icon.dart';
 
@@ -10,10 +13,11 @@ class HomPageCatagory extends StatefulWidget {
 }
 
 class _HomPageCatagoryState extends State<HomPageCatagory> {
+  final routesController = Get.put(RoutesController());
   Map<int, dynamic> gridItemMap = {
-    1: [IconStyle.iemIcon(), "In Ear Monitor", 'iemPath'],
-    2: [IconStyle.headphoneIcon(), "Headphone", 'HeadphonePath'],
-    3: [IconStyle.dacIcon(), "DAC/AMP", 'potableDacPath'],
+    1: [IconStyle.iemIcon(), "In Ear Monitor", 'IEM'],
+    2: [IconStyle.headphoneIcon(), "Headphone", 'Headphone'],
+    3: [IconStyle.dacIcon(), "DAC/AMP", 'potableDac'],
     // 4: [IconStyle.iemIcon(), "In Ear Monitor", 'iemPath'],
     // 5: [IconStyle.headphoneIcon(), "Headphone", 'HeadphonePath'],
     // 6: [IconStyle.dacIcon(), "DAC/AMP", 'potableDacPath'],
@@ -39,6 +43,7 @@ class _HomPageCatagoryState extends State<HomPageCatagory> {
 
         return InkWell(
           onTap: () async {
+            routesController.catagory(item[2]);
             //await Get.to(() => ProductpageMain(productPath: item[2]));
           },
           child: Container(

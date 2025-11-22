@@ -20,7 +20,7 @@ class SignInButton extends StatelessWidget {
         ),
         child: ElevatedButton.icon(
           onPressed: () {
-            routesController.signin(routesController);
+            routesController.signin();
           },
 
           style: ElevatedButton.styleFrom(

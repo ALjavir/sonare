@@ -7,20 +7,15 @@ class HomeController extends GetxController {
   List<ProductModel> headphoneItemList = <ProductModel>[];
   List<ProductModel> potableDACNAMPItemList = <ProductModel>[];
 
-  final Map<String, String> productPathDetail = {
-    'iemPath': 'IEM',
-    'HeadphonePath': 'Headphone',
-    'potableDacPath': 'potableDac',
-  };
   Future featchHomePageData() async {
     try {
       iemItemList.clear();
       headphoneItemList.clear();
       potableDACNAMPItemList.clear();
 
-      await fetchProductData("iemPath");
-      await fetchProductData("HeadphonePath");
-      await fetchProductData("potableDacPath");
+      await fetchProductData("IEM");
+      await fetchProductData("Headphone");
+      await fetchProductData("potableDac");
     } finally {}
   }
 
@@ -29,7 +24,7 @@ class HomeController extends GetxController {
       //----------Get the data and store it in 'collectionRef' then 'querySnapshot'----------//
 
       final collectionRef = FirebaseFirestore.instance
-          .collection(productPathDetail[productPath]!)
+          .collection(productPath)
           .orderBy('createdAt', descending: true);
       final querySnapshot = await collectionRef.get();
 
@@ -50,11 +45,11 @@ class HomeController extends GetxController {
               .where((p) => p.status == true)
               .take(4);
 
-          if (productPath == 'iemPath') {
+          if (productPath == 'IEM') {
             iemItemList.assignAll(activeProducts);
-          } else if (productPath == 'HeadphonePath') {
+          } else if (productPath == 'Headphone') {
             headphoneItemList.assignAll(activeProducts);
-          } else if (productPath == 'potableDacPath') {
+          } else if (productPath == 'potableDac') {
             potableDACNAMPItemList.assignAll(activeProducts);
           }
         }

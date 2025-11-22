@@ -28,7 +28,7 @@ class _HomePageContaintsHeaderState extends State<HomePageContaintsHeader> {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () {
-        //routesController.product(productModel, productPath)
+        routesController.catagory(widget.catagoryPath);
       },
       child: Padding(
         padding: const EdgeInsets.all(8.0),
