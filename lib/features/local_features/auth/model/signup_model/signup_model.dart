@@ -1,4 +1,4 @@
-class AuthModel {
+class SignupModel {
   String? uid;
   String email;
   String password;
@@ -7,7 +7,7 @@ class AuthModel {
   String address;
   int phone;
 
-  AuthModel({
+  SignupModel({
     this.uid,
     required this.email,
     required this.password,
@@ -19,27 +19,27 @@ class AuthModel {
 
   /// When saving to Firestore, skip the password
   Map<String, dynamic> toJson() => {
-        'uid': uid,
-        'email': email,
-        'name': name,
-        'division': division,
-        'address': address,
-        'phone': phone,
-      };
+    'uid': uid,
+    'email': email,
+    'name': name,
+    'division': division,
+    'address': address,
+    'phone': phone,
+  };
 
-  factory AuthModel.fromJson(Map<String, dynamic> data) => AuthModel(
-        uid: data['uid'],
-        email: data['email'] ?? '',
-        password: '',
-        name: data['name'] ?? '',
-        division: data['division'] ?? '',
-        address: data['address'] ?? '',
-        phone: data['phone'] is int
-            ? data['phone']
-            : int.tryParse('${data['phone']}') ?? 0,
-      );
+  factory SignupModel.fromJson(Map<String, dynamic> data) => SignupModel(
+    uid: data['uid'],
+    email: data['email'] ?? '',
+    password: '',
+    name: data['name'] ?? '',
+    division: data['division'] ?? '',
+    address: data['address'] ?? '',
+    phone: data['phone'] is int
+        ? data['phone']
+        : int.tryParse('${data['phone']}') ?? 0,
+  );
 
-  AuthModel copyWith({
+  SignupModel copyWith({
     String? uid,
     String? email,
     String? password,
@@ -48,7 +48,7 @@ class AuthModel {
     String? address,
     int? phone,
   }) {
-    return AuthModel(
+    return SignupModel(
       uid: uid ?? this.uid,
       email: email ?? this.email,
       password: password ?? this.password,

@@ -20,11 +20,12 @@ class SplashsMainPage extends StatefulWidget {
 }
 
 class _SplashsMainPage extends State<SplashsMainPage> {
-  //Productdatafachinggetx pdfgx = Productdatafachinggetx();
   final homeController = Get.put(HomeController());
-
   final routesController = Get.put(RoutesController());
   final splashController = Get.put(SplashController());
+
+  bool _timerStarted = false; // prevents multiple timers
+
   @override
   void initState() {
     super.initState();
@@ -38,63 +39,55 @@ class _SplashsMainPage extends State<SplashsMainPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Container(
-        decoration: BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage("lib/assets/images/s1.jpg"),
-            fit: BoxFit.cover,
-            opacity: 1,
-          ),
-        ),
-        foregroundDecoration: BoxDecoration(),
-        child: Container(
+      body: Obx(() {
+        final isLoading = splashController.isLoading.value;
+        final user = splashController.user.value;
+
+        // Start timer only once, only when user is logged in
+        if (!_timerStarted && !isLoading && user != null) {
+          _timerStarted = true;
+
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            Timer(const Duration(seconds: 3), () async {
+              await homeController.featchHomePageData();
+              routesController.home();
+            });
+          });
+        }
+
+        return Container(
           decoration: BoxDecoration(
-            color: Colors.black26,
             image: DecorationImage(
-              image: AssetImage("lib/assets/images/bg (2).gif"),
-              opacity: 0.2,
+              image: AssetImage("lib/assets/images/s1.jpg"),
               fit: BoxFit.cover,
             ),
           ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Expanded(child: SonareTextStyle()),
-              Obx(() {
-                final user = splashController.user.value;
-                if (splashController.isLoading.value) {
-                  return const Loading();
-                } else if (user == null) {
-                  return Column(
-                    spacing: 2,
-                    children: [
-                      SignUpButton(routesController: routesController),
-                      Text("or", style: Fontstyle.ssFront(22, 1.0)),
-                      SignInButton(routesController: routesController),
-                    ],
-                  );
-                } else {
-                  Timer(const Duration(seconds: 3), () async {
-                    await homeController.featchHomePageData();
-                    routesController.home();
+          child: Container(
+            color: Colors.black26,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Expanded(child: SonareTextStyle()),
 
-                    // if (mounted) {
-                    //   Navigator.pushReplacement(
-                    //     context,
-                    //     MaterialPageRoute(builder: (context) => Homepage()),
-                    //   );
-                    // }
-                  });
-                }
+                isLoading
+                    ? Loading()
+                    : user == null
+                    ? Column(
+                        spacing: 2,
+                        children: [
+                          SignUpButton(routesController: routesController),
+                          Text("or", style: Fontstyle.ssFront(22, 1.0)),
+                          SignInButton(routesController: routesController),
+                        ],
+                      )
+                    : const SizedBox(),
 
-                return SizedBox.shrink();
-              }),
-
-              BottomPartText(),
-            ],
+                BottomPartText(),
+              ],
+            ),
           ),
-        ),
-      ),
+        );
+      }),
     );
   }
 }
