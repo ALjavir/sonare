@@ -9,7 +9,6 @@ import 'package:sonare/features/local_features/auth/widget/custom_dropdownbutton
 import 'package:sonare/features/local_features/auth/widget/custom_elavatedbutton.dart';
 import 'package:sonare/features/local_features/auth/widget/custom_textfield.dart';
 import 'package:sonare/features/local_features/auth/widget/header_text.dart';
-import 'package:sonare/features/local_features/user/model/user_model.dart';
 import 'package:sonare/theme/style/icon.dart';
 
 class SignUpPageMain extends StatefulWidget {

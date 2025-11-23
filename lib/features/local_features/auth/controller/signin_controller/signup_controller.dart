@@ -5,7 +5,6 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sonare/features/golobal_features/widget/error/error_snackbar.dart';
-import 'package:sonare/features/local_features/auth/controller/signin_controller/signin_controller.dart';
 import 'package:sonare/features/local_features/auth/model/signup_model/signup_model.dart';
 import 'package:sonare/navigation/routes/routes_controller.dart';
 import 'package:sonare/theme/style/font.dart';

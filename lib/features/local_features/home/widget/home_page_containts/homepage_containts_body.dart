@@ -5,7 +5,6 @@ import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:sonare/features/golobal_features/controller/product_smart_price/product_smart_price_controller.dart';
 import 'package:sonare/features/golobal_features/widget/error/error_image.dart';
 import 'package:sonare/features/local_features/products/model/product_model.dart';
-import 'package:sonare/navigation/routes/routes_controller.dart';
 import 'package:sonare/theme/style/font.dart';
 import 'package:sonare/theme/style/icon.dart';
 

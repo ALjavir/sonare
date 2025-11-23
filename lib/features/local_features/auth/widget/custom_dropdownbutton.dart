@@ -7,7 +7,7 @@ class CustomDropdownbutton extends StatefulWidget {
   final Function(String?) onChanged;
   final String? initialValue;
   final Color color;
-  CustomDropdownbutton({
+  const CustomDropdownbutton({
     super.key,
     required this.onChanged,
     this.initialValue,

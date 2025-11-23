@@ -1,7 +1,8 @@
 import 'package:get/get_rx/src/rx_types/rx_types.dart';
+import 'package:get/get_state_manager/get_state_manager.dart';
 import 'package:sonare/features/local_features/products/model/product_model.dart';
 
-class ProductSmartPriceController {
+class ProductSmartPriceController extends GetxController {
   RxMap<int, int> discountlPrices = <int, int>{}.obs;
   RxMap<int, int> originalPrice = <int, int>{}.obs;
 

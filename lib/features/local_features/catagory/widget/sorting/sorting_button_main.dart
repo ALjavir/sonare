@@ -1,18 +1,29 @@
 import 'package:flutter/material.dart';
+import 'package:get/get_navigation/src/extension_navigation.dart';
+import 'package:get/get_rx/src/rx_types/rx_types.dart';
+import 'package:get/instance_manager.dart';
+import 'package:sonare/features/local_features/catagory/controller/catagory_controller.dart';
 import 'package:sonare/features/local_features/catagory/widget/sorting/sorting_button_body.dart';
 import 'package:sonare/theme/style/font.dart';
 import 'package:sonare/theme/style/icon.dart';
 
 class SortingButtonMain extends StatefulWidget {
   final String productPath;
-  const SortingButtonMain({super.key, required this.productPath});
+  final RxString sortBy;
+
+  const SortingButtonMain({
+    super.key,
+    required this.productPath,
+    required this.sortBy,
+  });
 
   @override
   State<SortingButtonMain> createState() => _SortingButtonMainState();
 }
 
 class _SortingButtonMainState extends State<SortingButtonMain> {
-  String sortOrder = 'new to old';
+  final catagoryController = Get.put(CatagoryController());
+
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -60,12 +71,11 @@ class _SortingButtonMainState extends State<SortingButtonMain> {
                         ),
                       ),
                       InkWell(
-                        onTap: () {
-                          Navigator.of(context).pop();
-                          setState(() {
-                            sortOrder = 'low to high';
-                          });
+                        onTap: () async {
+                          Get.back(); // close dialog
+                          widget.sortBy.value = 'low to high';
                         },
+
                         child: RichText(
                           text: TextSpan(
                             children: [
@@ -105,12 +115,11 @@ class _SortingButtonMainState extends State<SortingButtonMain> {
                         ),
                       ),
                       InkWell(
-                        onTap: () {
-                          Navigator.of(context).pop();
-                          setState(() {
-                            sortOrder = 'high to low';
-                          });
+                        onTap: () async {
+                          Get.back();
+                          widget.sortBy.value = 'high to low';
                         },
+
                         child: RichText(
                           text: TextSpan(
                             children: [
@@ -178,9 +187,7 @@ class _SortingButtonMainState extends State<SortingButtonMain> {
                       InkWell(
                         onTap: () {
                           Navigator.of(context).pop();
-                          setState(() {
-                            sortOrder = 'new to old';
-                          });
+                          widget.sortBy.value = 'new to old';
                         },
                         child: RichText(
                           text: TextSpan(
@@ -223,9 +230,7 @@ class _SortingButtonMainState extends State<SortingButtonMain> {
                       InkWell(
                         onTap: () {
                           Navigator.of(context).pop();
-                          setState(() {
-                            sortOrder = 'old to new';
-                          });
+                          widget.sortBy.value = 'old to new';
                         },
                         child: RichText(
                           text: TextSpan(

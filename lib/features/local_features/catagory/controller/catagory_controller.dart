@@ -31,13 +31,12 @@ class CatagoryController extends GetxController {
     ],
   ];
 
-  Future<CatagoryModel?> fetchProductcatagory(String catagoryPath) async {
-    final productList = await fetchProductData(catagoryPath, 'new to old');
+  CatagoryModel getCategoryHeader(String catagoryPath) {
     if (catagoryPath == "IEM") {
       return CatagoryModel(
         titleText: header[0][0],
         subTitleText: header[0][1],
-        productList: productList,
+
         headerImage: header[0][2],
         catagoryPath: header[0][3],
         icon: header[0][4],
@@ -46,7 +45,7 @@ class CatagoryController extends GetxController {
       return CatagoryModel(
         titleText: header[1][0],
         subTitleText: header[1][1],
-        productList: productList,
+
         headerImage: header[1][2],
         catagoryPath: header[1][3],
         icon: header[1][4],
@@ -55,7 +54,7 @@ class CatagoryController extends GetxController {
       return CatagoryModel(
         titleText: header[2][0],
         subTitleText: header[2][1],
-        productList: productList,
+
         headerImage: header[2][2],
         catagoryPath: header[2][3],
         icon: header[2][4],
@@ -73,6 +72,7 @@ class CatagoryController extends GetxController {
       Query<Map<String, dynamic>> collectionRef = FirebaseFirestore.instance
           .collection(productPath);
 
+      print('This is sortBy from contoller: $sortBy');
       // Firestore sorting for date-based filters
       if (sortBy == 'new to old') {
         collectionRef = collectionRef.orderBy('createdAt', descending: true);

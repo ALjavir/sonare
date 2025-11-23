@@ -5,7 +5,6 @@ import 'package:sonare/features/local_features/catagory/page/catagory_page_main.
 import 'package:sonare/features/local_features/home/page/home_page_main.dart';
 import 'package:sonare/features/local_features/products/model/product_model.dart';
 import 'package:sonare/features/local_features/products/page/product_page_body.dart';
-import 'package:sonare/features/local_features/products/page/product_page_main.dart';
 import 'package:sonare/features/local_features/splashScreen/page/splashs_main_page.dart';
 
 class RoutesController extends GetxController {

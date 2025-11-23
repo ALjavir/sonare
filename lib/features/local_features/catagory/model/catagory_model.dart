@@ -6,11 +6,11 @@ class CatagoryModel {
   String subTitleText;
   String headerImage;
   String icon;
-  List<ProductModel> productList;
+
   CatagoryModel({
     required this.titleText,
     required this.subTitleText,
-    required this.productList,
+
     required this.headerImage,
     required this.catagoryPath,
     required this.icon,
