@@ -1,8 +1,12 @@
+import 'dart:core';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:get/state_manager.dart';
+import 'package:sonare/features/golobal_features/model/video_model.dart';
 import 'package:sonare/features/local_features/products/model/product_model.dart';
 
 class HomeController extends GetxController {
+  late VideoModel videoUrl;
   List<ProductModel> iemItemList = <ProductModel>[];
   List<ProductModel> headphoneItemList = <ProductModel>[];
   List<ProductModel> potableDACNAMPItemList = <ProductModel>[];
@@ -60,5 +64,19 @@ class HomeController extends GetxController {
       print("Error fetching Product collection: $e");
       return [];
     }
+  }
+
+  Future fetchVideoUrl() async {
+    final docSnapshot = await FirebaseFirestore.instance
+        .collection('video')
+        .doc('homePageHeader')
+        .get();
+
+    if (!docSnapshot.exists) {
+      throw Exception("Video document not found");
+    }
+
+    // Parse data into your model
+    videoUrl = VideoModel.fromJson(docSnapshot.data()!);
   }
 }

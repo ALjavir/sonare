@@ -4,7 +4,8 @@ import 'package:sonare/features/local_features/auth/page/sign_up_page/sign_up_pa
 import 'package:sonare/features/local_features/catagory/page/catagory_page_main.dart';
 import 'package:sonare/features/local_features/home/page/home_page_main.dart';
 import 'package:sonare/features/local_features/products/model/product_model.dart';
-import 'package:sonare/features/local_features/products/page/product_page_body.dart';
+
+import 'package:sonare/features/local_features/products/page/product_page_main.dart';
 import 'package:sonare/features/local_features/splashScreen/page/splashs_main_page.dart';
 
 class RoutesController extends GetxController {
@@ -24,10 +25,12 @@ class RoutesController extends GetxController {
     Get.to(() => SignInPageMain());
   }
 
-  void product(ProductModel productModel, String productPath) {
+  void product(ProductModel productModel, String catagoryPath) {
     Get.to(
-      () =>
-          ProductPageBody(productPath: productPath, productModel: productModel),
+      () => ProductPageMain(
+        catagoryPath: catagoryPath,
+        productModel: productModel,
+      ),
     );
   }
 

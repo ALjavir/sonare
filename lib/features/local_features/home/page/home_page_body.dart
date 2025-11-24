@@ -47,14 +47,14 @@ class _HomePageBodyState extends State<HomePageBody> {
       ],
     ];
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: Colors.transparent,
       body: SingleChildScrollView(
         child: Column(
           children: [
             HeaderMain(),
             ListView.separated(
               separatorBuilder: (context, index) =>
-                  Divider(color: Colors.white, height: 20),
+                  Divider(color: Colors.transparent, height: 20),
               shrinkWrap: true,
               physics: ScrollPhysics(),
               itemCount: homePageContaintsHeader.length,

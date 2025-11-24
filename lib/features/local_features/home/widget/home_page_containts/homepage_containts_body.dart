@@ -35,7 +35,7 @@ class _HomepageContaintsBodyState extends State<HomepageContaintsBody> {
   Widget build(BuildContext context) {
     return Container(
       height: 450,
-      color: Colors.white,
+      color: Colors.transparent,
       child: RawScrollbar(
         radius: Radius.circular(12),
         controller: _scrollController,
@@ -90,21 +90,35 @@ class _HomepageContaintsBodyState extends State<HomepageContaintsBody> {
                             //----------Item image----------//
                             Expanded(
                               flex: 1,
-                              child: ClipRRect(
-                                borderRadius: BorderRadius.circular(12),
-                                child: CachedNetworkImage(
-                                  // height: 240,
-                                  // width: 240,
-                                  alignment: Alignment.center,
-                                  imageUrl: item.image![0],
-                                  fit: BoxFit.cover,
-                                  placeholder: (context, url) => Center(
-                                    child: CircularProgressIndicator(
-                                      color: Colors.black54,
+                              child: Container(
+                                decoration: BoxDecoration(
+                                  color: Colors.white,
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: Colors.black26,
+                                      blurRadius: 4,
+                                      spreadRadius: 1,
+                                      offset: const Offset(0, 0),
                                     ),
+                                  ],
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(12),
+                                  child: CachedNetworkImage(
+                                    // height: 240,
+                                    // width: 240,
+                                    alignment: Alignment.center,
+                                    imageUrl: item.image![0],
+                                    fit: BoxFit.cover,
+                                    placeholder: (context, url) => Center(
+                                      child: CircularProgressIndicator(
+                                        color: Colors.black54,
+                                      ),
+                                    ),
+                                    errorWidget: (context, url, error) =>
+                                        ErrorImage(),
                                   ),
-                                  errorWidget: (context, url, error) =>
-                                      ErrorImage(),
                                 ),
                               ),
                             ),

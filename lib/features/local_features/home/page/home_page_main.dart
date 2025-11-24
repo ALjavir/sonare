@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:sonare/navigation/appbar/appbar_style1.dart';
@@ -29,7 +30,15 @@ class _HomePageMainState extends State<HomePageMain> {
           icon: Image.asset(IconStyle.searchIcon(), scale: 20),
         ),
       ),
-      body: HomePageBody(),
+      body: Stack(
+        children: [
+          // BlurHash(
+          //   hash: "U6PZfSi_.AyE_3t7t7R**0o#DgR4_3R*D%xt",
+          //   optimizationMode: BlurHashOptimizationMode.approximation,
+          // ),
+          HomePageBody(),
+        ],
+      ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       floatingActionButton: BottomNavbar(),
     );

@@ -33,7 +33,24 @@ class _AppbarState extends State<AppbarStyle1> {
             textAlign: TextAlign.center,
             style: Fontstyle.appbarFont(30, Colors.black),
           ),
-          leading: widget.leading,
+          leading: Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Container(
+              decoration: BoxDecoration(
+                color: Colors.white,
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black26,
+                    blurRadius: 4,
+                    spreadRadius: 1,
+                    offset: const Offset(0, 0),
+                  ),
+                ],
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: widget.leading,
+            ),
+          ),
           actions: [
             //    Padding(
             //   padding: const EdgeInsets.all(8.0),

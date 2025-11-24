@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sonare/features/golobal_features/widget/loading/loading.dart';
+import 'package:sonare/animation/loading/loading.dart';
 import 'package:sonare/features/local_features/home/controller/home_controller.dart';
 import 'package:sonare/features/local_features/splashScreen/controller/splashs_controller.dart';
 import 'package:sonare/features/local_features/splashScreen/widget/bottom_part_text.dart';
@@ -50,42 +50,58 @@ class _SplashsMainPage extends State<SplashsMainPage> {
           WidgetsBinding.instance.addPostFrameCallback((_) {
             Timer(const Duration(seconds: 3), () async {
               await homeController.featchHomePageData();
+              await homeController.fetchVideoUrl();
               routesController.home();
             });
           });
         }
 
-        return Container(
-          decoration: BoxDecoration(
-            image: DecorationImage(
-              image: AssetImage("lib/assets/images/s1.jpg"),
-              fit: BoxFit.cover,
+        return Stack(
+          children: [
+            Container(
+              decoration: BoxDecoration(
+                image: DecorationImage(
+                  image: AssetImage("lib/assets/images/s1.jpg"),
+                  fit: BoxFit.cover,
+                ),
+              ),
             ),
-          ),
-          child: Container(
-            color: Colors.black26,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Expanded(child: SonareTextStyle()),
+            Container(
+              decoration: BoxDecoration(
+                color: Colors.black26,
+                image: DecorationImage(
+                  image: AssetImage("lib/assets/images/bg (2).gif"),
+                  opacity: 0.2,
+                  fit: BoxFit.cover,
+                ),
+              ),
 
-                isLoading
-                    ? Loading()
-                    : user == null
-                    ? Column(
-                        spacing: 2,
-                        children: [
-                          SignUpButton(routesController: routesController),
-                          Text("or", style: Fontstyle.ssFront(22, 1.0)),
-                          SignInButton(routesController: routesController),
-                        ],
-                      )
-                    : const SizedBox(),
+              child: Container(
+                color: Colors.black26,
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Expanded(child: SonareTextStyle()),
 
-                BottomPartText(),
-              ],
+                    isLoading
+                        ? Loading()
+                        : user == null
+                        ? Column(
+                            spacing: 2,
+                            children: [
+                              SignUpButton(routesController: routesController),
+                              Text("or", style: Fontstyle.ssFront(22, 1.0)),
+                              SignInButton(routesController: routesController),
+                            ],
+                          )
+                        : const SizedBox(),
+
+                    BottomPartText(),
+                  ],
+                ),
+              ),
             ),
-          ),
+          ],
         );
       }),
     );

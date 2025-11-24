@@ -1,13 +1,13 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/state_manager.dart';
 import 'package:sonare/features/golobal_features/controller/product_smart_price/product_smart_price_controller.dart';
 import 'package:sonare/features/golobal_features/widget/error/error_image.dart';
-import 'package:sonare/features/golobal_features/widget/loading/loading.dart';
+import 'package:sonare/animation/loading/loading.dart';
 import 'package:sonare/features/local_features/catagory/controller/catagory_controller.dart';
 import 'package:sonare/features/local_features/products/model/product_model.dart';
+import 'package:sonare/navigation/routes/routes_controller.dart';
 import 'package:sonare/theme/style/font.dart';
 import 'package:sonare/theme/style/icon.dart';
 
@@ -28,6 +28,7 @@ class CatagoryPageContaints extends StatefulWidget {
 
 class _CatagoryPageContaintsState extends State<CatagoryPageContaints> {
   final ProductSmartPriceController productSmartPriceController = Get.find();
+  final routesController = Get.put(RoutesController());
   @override
   Widget build(BuildContext context) {
     print('This is sortBy from ui: ${widget.sortBy}');
@@ -61,6 +62,7 @@ class _CatagoryPageContaintsState extends State<CatagoryPageContaints> {
                   child: InkWell(
                     //----------Sending the clicked item and its type1 original price and Quantity to body----------//
                     onTap: () {
+                      routesController.product(item, widget.productPath);
                       // Get.to(() => ProductpageBody(
                       //       item: item,
                       //       productPath: widget.productPath,

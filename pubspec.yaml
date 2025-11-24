@@ -45,6 +45,8 @@ dependencies:
   wx_divider: 
   firebase_auth: 
   dropdown_button2: 
+  #flutter_blurhash: ^0.9.1
+  video_player:
 
 dev_dependencies:
   flutter_test:

@@ -5,6 +5,7 @@ import 'package:sonare/features/local_features/home/controller/home_controller.d
 import 'package:sonare/features/local_features/home/widget/home_page_header/header_product_button.dart';
 import 'package:sonare/features/local_features/home/widget/home_page_header/header_product_imageshow.dart';
 import 'package:sonare/features/local_features/home/widget/home_page_header/header_product_text.dart';
+import 'package:sonare/features/local_features/home/widget/home_page_header/Myvideo_player.dart';
 import 'package:sonare/features/local_features/products/model/product_model.dart';
 import 'package:sonare/theme/style/font.dart';
 import 'package:sonare/theme/style/icon.dart';
@@ -57,84 +58,97 @@ class _HeaderMainState extends State<HeaderMain> {
                     opacity: 1.0 - (currentPageValue - index).abs() * 0.5,
                     child: Padding(
                       padding: const EdgeInsets.all(10),
-                      child: Container(
-                        padding: EdgeInsets.all(10),
-                        height: double.maxFinite,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(12),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black45,
-                              blurRadius: 4,
-                              spreadRadius: 1,
-                              offset: const Offset(0, 0),
-                            ),
-                          ],
-                          image: DecorationImage(
-                            colorFilter: ColorFilter.mode(
-                              Colors.black45,
-                              BlendMode.darken,
-                            ),
-                            image: AssetImage("lib/assets/images/s1.jpg"),
-                            fit: BoxFit.cover,
-                          ),
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.end,
-                          mainAxisAlignment: MainAxisAlignment.end,
-                          children: [
-                            RichText(
-                              text: TextSpan(
-                                children: [
-                                  TextSpan(
-                                    text: "E",
-                                    style: Fontstyle.thumbnile(
-                                      50,
-                                      Colors.white,
-                                      FontWeight.normal,
-                                    ),
-                                  ),
-                                  TextSpan(
-                                    text:
-                                        'xplore High-End Audio Compare, Discover, and Choose Your Ideal Sound Companion',
-                                    style: Fontstyle.thumbnile(
-                                      25,
-                                      Colors.white,
-                                      FontWeight.normal,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            Container(
-                              decoration: BoxDecoration(
-                                color: Colors.white,
-                                borderRadius: BorderRadius.circular(30),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: Colors.white70,
-                                    blurRadius: 8,
-                                    spreadRadius: 1,
-                                    offset: const Offset(0, 0),
-                                  ),
-                                ],
-                              ),
-                              child: IconButton(
-                                onPressed: () {
-                                  controller.nextPage(
-                                    duration: const Duration(milliseconds: 400),
-                                    curve: Curves.easeInOut,
-                                  );
-                                },
-                                icon: Image.asset(
-                                  IconStyle.rightIcon(),
-                                  scale: 16,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
+                      child: MyvideoPlayer(homeController: homeController),
+                      // Container(
+                      //   height: double.maxFinite,
+                      //   decoration: BoxDecoration(
+                      //     borderRadius: BorderRadius.circular(12),
+                      //     boxShadow: [
+                      //       BoxShadow(
+                      //         color: Colors.black45,
+                      //         blurRadius: 4,
+                      //         spreadRadius: 1,
+                      //         offset: const Offset(0, 0),
+                      //       ),
+                      //     ],
+                      //     image: DecorationImage(
+                      //       // colorFilter: ColorFilter.mode(
+                      //       //   Colors.black45,
+                      //       //   BlendMode.darken,
+                      //       // ),
+                      //       image: AssetImage("lib/assets/images/s1.jpg"),
+                      //       fit: BoxFit.cover,
+                      //     ),
+                      //   ),
+                      //   child: Container(
+                      //     padding: EdgeInsets.all(10),
+                      //     decoration: BoxDecoration(
+                      //       borderRadius: BorderRadius.circular(12),
+                      //       //color: Colors.black26,
+                      //       image: DecorationImage(
+                      //         image: AssetImage("lib/assets/images/bg (2).gif"),
+                      //         opacity: 0.3,
+                      //         fit: BoxFit.cover,
+                      //       ),
+                      //     ),
+                      //     child: Column(
+                      //       crossAxisAlignment: CrossAxisAlignment.end,
+                      //       mainAxisAlignment: MainAxisAlignment.end,
+                      //       children: [
+                      //         RichText(
+                      //           text: TextSpan(
+                      //             children: [
+                      //               TextSpan(
+                      //                 text: "L",
+                      //                 style: Fontstyle.thumbnile(
+                      //                   50,
+                      //                   Colors.white,
+                      //                   FontWeight.normal,
+                      //                 ),
+                      //               ),
+                      //               TextSpan(
+                      //                 text: 'uxury Sound. Engineered for You',
+                      //                 style: Fontstyle.thumbnile(
+                      //                   25,
+                      //                   Colors.white,
+                      //                   FontWeight.normal,
+                      //                 ),
+                      //               ),
+                      //             ],
+                      //           ),
+                      //         ),
+                      //         Container(
+                      //           decoration: BoxDecoration(
+                      //             color: Colors.white,
+                      //             borderRadius: BorderRadius.circular(30),
+                      //             boxShadow: [
+                      //               BoxShadow(
+                      //                 color: Colors.white70,
+                      //                 blurRadius: 8,
+                      //                 spreadRadius: 1,
+                      //                 offset: const Offset(0, 0),
+                      //               ),
+                      //             ],
+                      //           ),
+                      //           child: IconButton(
+                      //             onPressed: () {
+                      //               controller.nextPage(
+                      //                 duration: const Duration(
+                      //                   milliseconds: 400,
+                      //                 ),
+                      //                 curve: Curves.easeInOut,
+                      //               );
+                      //             },
+                      //             icon: Image.asset(
+                      //               IconStyle.rightIcon(),
+                      //               scale: 16,
+                      //             ),
+                      //           ),
+                      //         ),
+                      //       ],
+                      //     ),
+                      //   ),
+                      // ),
                     ),
                   ),
                 );

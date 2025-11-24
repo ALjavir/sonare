@@ -19,11 +19,7 @@ class SoundType {
   final String image;
   final String text;
 
-  SoundType({
-    required this.image,
-    required this.title,
-    required this.text,
-  });
+  SoundType({required this.image, required this.title, required this.text});
 }
 
 class ProductModel {
@@ -43,7 +39,7 @@ class ProductModel {
   final List<String>? likePart;
   final List<String>? whatNotLike;
 
-  final int? discountPercent;
+  final int discountPercent;
   final Map<String, List<dynamic>>? types;
 
   late final List<MapEntry<String, List<dynamic>>> typesList;
@@ -61,7 +57,7 @@ class ProductModel {
     this.bardname,
     this.image,
     this.spec,
-    this.discountPercent,
+    required this.discountPercent,
     this.specImg,
     this.soundType,
     this.likePart,
@@ -72,7 +68,8 @@ class ProductModel {
 
   // Connecting data model to Firestore data
   factory ProductModel.fromMap(Map<String, dynamic> data) {
-    final typesMap = (data['types'] as Map<String, dynamic>?)?.map(
+    final typesMap =
+        (data['types'] as Map<String, dynamic>?)?.map(
           (key, value) => MapEntry(key, List<dynamic>.from(value)),
         ) ??
         {};
@@ -88,20 +85,26 @@ class ProductModel {
       basePrice: data['basePrice'] ?? 0,
 
       /// 🔹 Convert description into grouped items (3 at a time)
-      description: (data['discrip'] as List<dynamic>?)
-              ?.let((list) => _parseDescription(list)) ??
+      description:
+          (data['discrip'] as List<dynamic>?)?.let(
+            (list) => _parseDescription(list),
+          ) ??
           [],
 
-      soundType: (data['soundType'] as List<dynamic>?)
-              ?.let((list) => _parseSoundType(list)) ??
+      soundType:
+          (data['soundType'] as List<dynamic>?)?.let(
+            (list) => _parseSoundType(list),
+          ) ??
           [],
 
-      image: (data['image'] as List<dynamic>?)
+      image:
+          (data['image'] as List<dynamic>?)
               ?.map((item) => _convertToDirectLink(item.toString()))
               .toList() ??
           [],
 
-      spec: (data['spec'] as List<dynamic>?)
+      spec:
+          (data['spec'] as List<dynamic>?)
               ?.map((item) => item.toString())
               .toList() ??
           [],
@@ -111,12 +114,14 @@ class ProductModel {
 
       specImg: _convertToDirectLink(data['specImg'].toString()),
 
-      likePart: (data['likePart'] as List<dynamic>?)
+      likePart:
+          (data['likePart'] as List<dynamic>?)
               ?.map((item) => item.toString())
               .toList() ??
           [],
 
-      whatNotLike: (data['whatNotLike'] as List<dynamic>?)
+      whatNotLike:
+          (data['whatNotLike'] as List<dynamic>?)
               ?.map((item) => item.toString())
               .toList() ??
           [],
