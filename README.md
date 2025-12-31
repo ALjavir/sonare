@@ -6,7 +6,9 @@
 
 **🎯 By prioritizing technical transparency and audio-focused data, Sonare empowers enthusiasts to make informed, confident purchasing decisions based on performance—not marketing.**
 ## 📱 App Preview
-## 🎥 Live Demo
-(https://youtu.be/HTaZW5G1Fu4)
 ### 🎥 Live Demo
-[![Watch the Demo](LINK_TO_YOUR_THUMBNAIL_IMAGE_HERE)]([LINK_TO_YOUTUBE_VIDEO_HERE](https://youtu.be/HTaZW5G1Fu4))![Screenshot_2025-12-31-22-06-27-73_f33e100b386f4643e88f20b079498fc7](https://github.com/user-attachments/assets/30bc85a8-aa67-49dc-ab51-c97e754e250e)
+<a href="https://youtu.be/HTaZW5G1Fu4">
+  <img src="https://github.com/user-attachments/assets/f87787da-300e-4309-ac2d-7520792cf10f" width="600">
+</a>
+
+![Gemini_Generated_Image_dglraqdglraqdglr](https://github.com/user-attachments/assets/f87787da-300e-4309-ac2d-7520792cf10f)
