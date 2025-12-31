@@ -1,21 +1,25 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sonare/features/local_features/splashScreen/page/splashs_main_page.dart';
-import 'package:sonare/network/firebase/initialize_firebase.dart';
+import 'package:sonare/feature/auth/page/Splash_page.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:sonare/firebase_options.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await GetStorage.init();
-  await initializeFirebase();
+
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
+  // This widget is the root of the application.
+
   @override
   Widget build(BuildContext context) {
-    return GetMaterialApp(home: SplashsMainPage());
+    return GetMaterialApp(color: Colors.white, home: SpleshS());
   }
 }
