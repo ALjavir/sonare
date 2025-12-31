@@ -36,7 +36,7 @@
 
 ### 🛒 Shopping Experience
 * **Dynamic Product Catalog:** Real-time product fetching from **Cloud Firestore**.
-* **Smart Sorting & Filtering:** Users can sort products by category, price, or popularity.
+* **Smart Sorting & Filtering:** Users can sort products by category, price, or date.
 * **Reactive Cart System:** Powered by **GetX**, cart updates (add/remove items) happen instantly without UI lag.
 
 ### ⚙️ Backend Integration
