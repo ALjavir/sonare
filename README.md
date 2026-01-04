@@ -93,7 +93,7 @@ If you want to run this project locally, follow these steps:
 
 **Al Javir** - Flutter Developer
 * 📧 [flutter.x.tonmoy@gmail.com](mailto:flutter.x.tonmoy@gmail.com)
-* 🔗 [GitHub Profile](https://github.com/YOUR_USERNAME)
+* 🔗 [GitHub Profile](https://github.com/ALjavir)
 
 
 
