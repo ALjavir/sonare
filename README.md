@@ -10,9 +10,11 @@
 ## 📱 App Preview
 
 ### 🎥 Live Demo
-<a href="https://youtu.be/HTaZW5G1Fu4">
-  <img src="https://github.com/user-attachments/assets/f87787da-300e-4309-ac2d-7520792cf10f" width="600">
-</a>
+<p align="center">
+  <a href="https://youtu.be/HTaZW5G1Fu4">
+    <img src="https://github.com/user-attachments/assets/0cb6f782-18c7-45c8-aee7-3b7f97a21258" width="600">
+  </a>
+</p>
 
 ### 📸 Screenshots
 
