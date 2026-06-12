@@ -18,17 +18,17 @@
 
 ### 📸 Screenshots
 
-| Splash Screen | Secure Sign Up | Sign In |
+| Splash Screen | Authentication | Home |
 |:---:|:---:|:---:|
-| <img src="https://github.com/user-attachments/assets/872aa5bf-5f15-410e-89dc-e590ad0ae4f5" width="200"> | <img src="https://github.com/user-attachments/assets/589122ca-5e01-4221-9c59-e7f0930a7084" width="200"> | <img src="https://github.com/user-attachments/assets/29912f7c-8f54-4125-bf45-16e6138e94b8" width="200"> |
+| <img src="https://github.com/user-attachments/assets/c332fad6-cbd7-4cfe-ad3d-419999791f48" width="300"> | <img src="https://github.com/user-attachments/assets/850610af-1ec1-4ae0-8135-757c02880d86" width="400"> | <img src="https://github.com/user-attachments/assets/5cc8c5ad-c85a-424a-88fa-aaa242eba5f3" width="300"> |
 
-| Home Page | discovery | Product Details |
+| IEM-catalog | Product Details | Cart & Checkout Experience |
 |:---:|:---:|:---:|
-| <img src="https://github.com/user-attachments/assets/7fe8e06f-7bb2-43ae-9c21-89ea58299b69" width="200"> | <img src="https://github.com/user-attachments/assets/b5566653-1845-497c-a275-01511ba55790" width="200"> | <img src="https://github.com/user-attachments/assets/773dff1b-8738-4cab-b778-9d99483d3a47" width="200"> |
+| <img src="https://github.com/user-attachments/assets/e76a3d01-6b21-4196-9a8f-f312fb0d1cb1" width="300"> | <img src="https://github.com/user-attachments/assets/2afc0793-7293-43b6-8b06-30cc38b943fa" width="300"> | <img src="https://github.com/user-attachments/assets/b3896e82-85e0-4368-80e9-ad7043696907" width="300"> |
 
-| Cart & Management | Checkout | Orders history |
-|:---:|:---:|:---:|
-| <img src="https://github.com/user-attachments/assets/0f394b7c-0603-42ac-91fe-a93acfa54612" width="200"> | <img src="https://github.com/user-attachments/assets/33e139b0-ba4e-47fd-85bc-ec22a527cb57" width="200"> | <img src="https://github.com/user-attachments/assets/456e0195-f079-41a9-b286-c29a5a628755" width="200"> |
+| Order Management |
+|:---:|
+| <img src="https://github.com/user-attachments/assets/bff0f710-79ba-4263-b220-6c3191b0e556" width="300"> |
 
 ## ✨ Key Features
 
